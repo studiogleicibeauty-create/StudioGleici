@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Gleici Beauty</title>
+<meta name="claude:search" content="Tela única para celular do Studio Gleici Beauty, um estúdio de cabelo e estética. Tem botão grande de WhatsApp e ícones para localização, Instagram, serviços, ligação, e-mail e compartilhar. Visual escuro com dourado e roxo, parecido com um cartão de visitas digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#130f1a; --ink2:#1f1829; --gold:#cfa95e; --gold2:#f0d9a0; --lilac:#8b63d0; --ivory:#f4ecdf; --mute:#b9afc4;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(70% 45% at 50% 0%,rgba(139,99,208,.38),transparent 70%),radial-gradient(50% 30% at 50% 100%,rgba(207,169,94,.12),transparent 70%),var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;-webkit-tap-highlight-color:transparent}
+a,button{color:inherit;text-decoration:none;font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{position:relative;z-index:1;width:min(460px,100%);min-height:100%;margin-inline:auto;padding:1.6rem 1.2rem 1.4rem;display:flex;flex-direction:column;justify-content:center;gap:1.1rem}
+
+.strands{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.strands path{fill:none;stroke:url(#g);stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.8s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.head{text-align:center;position:relative;isolation:isolate}
+.head::before{content:"";position:absolute;inset:-1.2rem -2rem;z-index:-1;background:radial-gradient(closest-side,rgba(19,15,26,.97) 55%,rgba(19,15,26,0));pointer-events:none}
+.mono{position:relative;width:6rem;height:6rem;margin:.6rem auto 1.6rem;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:3.8rem;font-style:italic;color:var(--gold2);background:radial-gradient(circle at 35% 30%,#2e2244,var(--ink2));box-shadow:0 0 30px rgba(207,169,94,.25);animation:glow 3.5s ease-in-out infinite alternate;transition:transform .35s}
+.mono::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(207,169,94,.28);background:radial-gradient(circle at 50% 1px,var(--gold2) 0 3px,transparent 4px);filter:drop-shadow(0 0 5px var(--gold2));animation:orbit 7s linear infinite}
+.mono:hover,.mono:active{transform:scale(1.08) rotate(-4deg)}
+.mono:hover::before{animation-duration:2.4s}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes glow{from{box-shadow:0 0 22px rgba(207,169,94,.18)}to{box-shadow:0 0 48px rgba(207,169,94,.45),0 0 0 6px rgba(207,169,94,.07)}}
+h1{font-family:var(--serif);font-weight:300;font-size:2.3rem;line-height:1.05;margin:0}
+h1 i{color:var(--gold2)}
+.head p{margin:.5rem 0 0;color:var(--mute);font-size:.98rem}
+
+.main-btn{display:flex;align-items:center;justify-content:center;gap:.7rem;min-height:3.6rem;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:500;font-size:1.08rem;box-shadow:0 10px 30px rgba(207,169,94,.25);transition:transform .2s,background .2s}
+.main-btn:active{transform:scale(.97)}
+.main-btn svg{width:1.5rem;height:1.5rem;fill:var(--ink)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.tile{display:flex;align-items:center;gap:.8rem;min-height:4.4rem;padding:.7rem .9rem;border-radius:18px;border:1px solid rgba(240,217,160,.22);background:rgba(31,24,41,.95);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,transform .2s}
+.tile:hover{border-color:var(--gold);background:rgba(207,169,94,.1)}
+.tile:active{transform:scale(.97)}
+.ic{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:rgba(207,169,94,.14);color:var(--gold2)}
+.ic svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-weight:500;font-size:1rem;line-height:1.2}
+.tile small{display:block;color:var(--mute);font-size:.8rem;line-height:1.2;margin-top:.15rem}
+.foot{text-align:center;color:var(--mute);font-size:.8rem;margin:.2rem 0 0}
+
+/* serviços (painel que sobe) */
+.veil{position:fixed;inset:0;z-index:40;background:rgba(8,5,12,.7);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;width:min(460px,100%);margin-inline:auto;max-height:82svh;display:flex;flex-direction:column;background:var(--ink2);border:1px solid rgba(240,217,160,.25);border-bottom:0;border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.open .veil{opacity:1;pointer-events:auto}
+body.open .sheet{transform:none}
+.sh-top{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem .6rem}
+.sh-top h2{font-family:var(--serif);font-weight:300;font-size:1.7rem;margin:0}
+.x{all:unset;box-sizing:border-box;width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(240,217,160,.3);cursor:pointer;font-size:1.3rem;line-height:1}
+.x:focus-visible{outline:2px solid var(--gold)}
+.sh-note{margin:0;padding:0 1.3rem .6rem;color:var(--mute);font-size:.88rem}
+.list{overflow-y:auto;padding:0 1rem 1.2rem;display:grid;gap:.5rem}
+.list a{display:flex;justify-content:space-between;align-items:center;min-height:3.2rem;padding:.4rem 1rem;border-radius:14px;background:rgba(244,236,223,.05);font-size:1.02rem}
+.list a span{color:var(--gold);font-size:.82rem}
+.list a:active{background:rgba(207,169,94,.18)}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ivory);color:var(--ink);padding:.7rem 1.2rem;border-radius:999px;font-size:.92rem;transition:opacity .3s,transform .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-height:660px){.mono{display:none}main{gap:.8rem}}
+@media(prefers-reduced-motion:reduce){*,.mono,.mono::before{transition:none!important;animation:none!important}.strands path{stroke-dashoffset:0!important}}
+</style>
+</head>
+<body>
+<svg class="strands" id="strands" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8b63d0" stop-opacity="0"/><stop offset=".5" stop-color="#cfa95e" stop-opacity=".7"/><stop offset="1" stop-color="#f0d9a0" stop-opacity=".12"/></linearGradient></defs></svg>
+<main>
+  <div class="head">
+    <div class="mono" aria-hidden="true">G</div>
+    <h1>Studio <i>Gleici</i> Beauty</h1>
+    <p>Cabelo e estética</p>
+  </div>
+
+  <a class="main-btn" href="https://wa.me/5569992696692?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11 19.9L3 29l6.300-1.900A13 13 0 1 0 16 3zm0 2.400a10.600 10.600 0 1 1-5.600 19.600l-.4-.2-3.700 1.100 1.200-3.600-.3-.4A10.600 10.600 0 0 1 16 5.400zm-4 5.300c-.3 0-.7.100-1 .5-.4.400-1.300 1.200-1.300 3s1.300 3.500 1.500 3.700c.2.300 2.600 4.100 6.400 5.600 3.100 1.200 3.700 1 4.400.9.700-.1 2.200-.9 2.500-1.800.3-.9.300-1.600.2-1.800-.1-.2-.4-.3-.8-.5s-2.200-1.100-2.500-1.200c-.3-.1-.6-.2-.8.200-.2.400-.9 1.200-1.100 1.400-.2.200-.4.300-.8.100-.4-.2-1.600-.6-3-1.900-1.100-1-1.900-2.200-2.100-2.600-.2-.4 0-.6.200-.8l.5-.6c.2-.2.200-.4.400-.6.100-.3.100-.5 0-.7l-1.100-2.700c-.3-.7-.6-.6-.8-.6z"/></svg>
+    Agendar pelo WhatsApp
+  </a>
+
+  <div class="grid">
+    <a class="tile" href="https://maps.app.goo.gl/M1VnnRsfFFtuibcHA" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span>
+      <span><b>Localização</b><small>Abrir no Maps</small></span>
+    </a>
+    <a class="tile" href="https://www.instagram.com/gleici_beauty_estetica" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6"/></svg></span>
+      <span><b>Instagram</b><small>Ver trabalhos</small></span>
+    </a>
+    <button class="tile" id="openSvc" aria-haspopup="dialog">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+      <span><b>Serviços</b><small>Ver lista</small></span>
+    </button>
+    <a class="tile" href="tel:+5569992696692">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+      <span><b>Ligar</b><small>(69) 9 9269-6692</small></span>
+    </a>
+    <a class="tile" href="mailto:studiogleicibeauty@gmail.com">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+      <span><b>E-mail</b><small>Enviar mensagem</small></span>
+    </a>
+    <button class="tile" id="share">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.500"/><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="19" r="2.500"/><path d="M8.200 10.800l7.600-4.600M8.200 13.200l7.600 4.600"/></svg></span>
+      <span><b>Compartilhar</b><small>Enviar a amigas</small></span>
+    </button>
+  </div>
+  <p class="foot">Atendimento com hora marcada</p>
+</main>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" aria-hidden="true">
+  <div class="sh-top"><h2 id="st">Serviços</h2><button class="x" id="close" aria-label="Fechar">×</button></div>
+  <p class="sh-note">Toque em um serviço para pedir horário no WhatsApp.</p>
+  <div class="list" id="list"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var S=["Selagem","Progressiva","Botox","Hidratação","Escova","Coloração","Cauterização","Corte","Cronograma capilar","Plástica dos pés"];
+  var list=document.getElementById('list');
+  S.forEach(function(n){
+    var a=document.createElement('a');
+    a.href='https://wa.me/5569992696692?text='+encodeURIComponent('Olá, vim pelo site e quero agendar: '+n+'.');
+    a.target='_blank';a.rel='noopener';
+    a.innerHTML=n+'<span>Agendar</span>';
+    list.appendChild(a);
+  });
+  var svg=document.getElementById('strands'),ns='http://www.w3.org/2000/svg';
+  for(var i=0;i<24;i++){
+    var p=document.createElementNS(ns,'path'),y=40+i*40,a=22+(i%5)*12;
+    p.setAttribute('d','M-40 '+y+' C 140 '+(y-a*2)+', 280 '+(y+a*2.4)+', 420 '+(y-a)+' S 600 '+(y+a*1.6)+', 660 '+(y-a*.6));
+    p.setAttribute('stroke-width',(i%4===0)?1.6:.8);
+    p.style.animationDelay=(i*0.06)+'s';
+    svg.appendChild(p);
+  }
+  var b=document.body,sheet=document.getElementById('sheet'),openB=document.getElementById('openSvc'),closeB=document.getElementById('close');
+  function open(){b.classList.add('open');sheet.setAttribute('aria-hidden','false');closeB.focus()}
+  function close(){b.classList.remove('open');sheet.setAttribute('aria-hidden','true');openB.focus()}
+  openB.addEventListener('click',open);closeB.addEventListener('click',close);
+  document.getElementById('veil').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('open'))close()});
+  var t=document.getElementById('toast');
+  function toast(m){t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2400)}
+  document.getElementById('share').addEventListener('click',function(){
+    var d={title:'Studio Gleici Beauty',text:'Studio Gleici Beauty: cabelo e estética',url:location.href};
+    if(navigator.share){navigator.share(d).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){toast('Link copiado')},function(){toast('Copie o endereço na barra do navegador')})}
+    else{toast('Copie o endereço na barra do navegador')}
+  });
+})();
+</script>
+</body>
+</html>
